@@ -125,64 +125,25 @@ export type AppType = typeof routes
 
 ---
 
-## 4. データモデル (案)
+## 4. データモデル
 
-```mermaid
-erDiagram
-    wrestlers ||--o{ reign_holders : "戴冠する"
-    titles ||--o{ title_reigns : "歴史を持つ"
-    title_reigns ||--|{ reign_holders : "王者を持つ"
-    wrestlers ||--o{ unit_memberships : "所属する"
-    units ||--o{ unit_memberships : "メンバーを持つ"
+ER図とテーブル定義は [er.md](er.md) を正とする。ここには書かない(2か所に書くと食い違うため)。
 
-    wrestlers {
-        int id PK
-        string slug UK
-        string name
-    }
-    titles {
-        int id PK
-        string slug UK
-        string name
-    }
-    title_reigns {
-        int id PK
-        int title_id FK
-        int number "何代目"
-        string won_at
-        string lost_at "現王者はnull"
-        string end_reason "陥落や返上"
-        int defenses
-    }
-    reign_holders {
-        int reign_id PK, FK
-        int wrestler_id PK, FK
-    }
-    units {
-        int id PK
-        string slug UK
-        string name
-    }
-    unit_memberships {
-        int id PK
-        int unit_id FK
-        int wrestler_id FK
-        string joined_at
-        string left_at "nullable"
-    }
-```
+| テーブル | 内容 |
+|---|---|
+| `titles` | 王座 |
+| `title_reigns` | 在位(1行 = 1回の戴冠、第○代) |
+| `reign_holders` | 在位の王者(タッグ王座は1在位に2行) |
+| `wrestlers` | レスラー |
+| `wrestler_links` | レスラーのリンク(X、Instagram、YouTubeなど) |
+| `units` / `unit_memberships` | ユニットと所属(GHCヘビー級が動いてからer.mdに追加する) |
 
-### ルール
+### ユニットのルール
 
-- タッグ王座は、1つの戴冠(`title_reigns`)に複数の `reign_holders` を持つ
-- 同じ選手が何度戴冠してもよい
-- 現王者は `lost_at` が null
-- `title_reigns` は `(title_id, number)` を一意にする
-- 返上や王座決定戦があるので、「前王者から奪取した」ことを前提にしない
 - ユニットは再加入があるので、`unit_memberships` は独自のIDを持つ
 - 王者の「当時の所属ユニット」は保存せず、日付の重なりから求める
 
-プロフィール項目(身長、体重、画像など)は、サイトで取得できる内容を確認してから追加する。
+そのほかのルール(現王者、`(title_id, number)` の一意など)は [er.md](er.md) の「ルール」を参照。
 
 ---
 
