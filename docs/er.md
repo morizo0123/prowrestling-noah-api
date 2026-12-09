@@ -57,7 +57,7 @@ erDiagram
         int number "何代目。title_idと組で一意"
         string won_at "2026-08-09"
         string lost_at "現王者はnull"
-        string end_reason "陥落 / 返上 / 剥奪、現王者はnull"
+        string end_reason "lost / vacated / stripped、現王者はnull"
         int defenses "防衛回数"
     }
 
@@ -78,7 +78,7 @@ erDiagram
 | name           | text    | ×    |        | 例: GHCヘビー級王座              |
 | type           | text    | ×    |        | `singles` / `tag`                |
 | division       | text    | ×    |        | `heavy` / `junior`               |
-| established_at | text    | ?    |        | 創設日。`YYYY-MM-DD`             |
+| established_at | text    | ×    |        | 創設日。`YYYY-MM-DD`             |
 | retired_at     | text    | ○    |        | 封印・廃止日。現役はnull         |
 | name_en        | text    | ○    |        | 例: GHC Heavyweight Championship |
 
@@ -91,14 +91,14 @@ erDiagram
 | name            | text    | ×    |        | 例: 清宮海斗                               |
 | name_kana       | text    | ×    |        | 例: きよみや かいと                        |
 | nickname        | text    | ○    |        | 例: 狂乱のプリンス                         |
-| birth_date      | text    | ?    |        | `YYYY-MM-DD`                               |
+| birth_date      | text    | ○    |        | `YYYY-MM-DD`                               |
 | hometown        | text    | ○    |        | 例: 埼玉県さいたま市                       |
 | height          | integer | ○    |        | cm                                         |
 | weight          | integer | ○    |        | kg                                         |
 | blood_type      | text    | ○    |        | 例: AB                                     |
 | entrance_theme  | text    | ○    |        | 入場テーマ                                 |
 | signature_moves | text    | ○    |        | 得意技。読点区切りの1つの文字列            |
-| debut_date      | text    | ?    |        | `YYYY-MM-DD`                               |
+| debut_date      | text    | ○    |        | `YYYY-MM-DD`                               |
 | debut_venue     | text    | ○    |        | 例: ディファ有明                           |
 | debut_opponent  | text    | ○    |        | 文字列で持つ(相手がwrestlersにいるとは限らない) |
 
@@ -123,7 +123,7 @@ erDiagram
 | number     | integer | ×    | UNIQUE(title_id, number) | 何代目                           |
 | won_at     | text    | ×    |                   | 獲得日。`YYYY-MM-DD`                   |
 | lost_at    | text    | ○    |                   | 陥落日。現王者はnull                   |
-| end_reason | text    | ○    |                   | 陥落 / 返上 / 剥奪。現王者はnull        |
+| end_reason | text    | ○    |                   | `lost`(陥落) / `vacated`(返上) / `stripped`(剥奪)。現王者はnull |
 | defenses   | integer | ×    |                   | 防衛回数。初期値0                      |
 
 ### reign_holders (在位の王者)

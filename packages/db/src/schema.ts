@@ -2,9 +2,9 @@ import {
   sqliteTable,
   integer,
   text,
-  primaryKey
+  primaryKey,
+  unique
 } from 'drizzle-orm/sqlite-core';
-import { relations } from 'drizzle-orm';
 
 export const titles = sqliteTable('titles', {
   id: integer('id').primaryKey({ autoIncrement: true }),
@@ -17,10 +17,61 @@ export const titles = sqliteTable('titles', {
   nameEn: text('name_en')
 });
 
-// export const wrestlers = sqliteTable('wrestlers', {});
+export const wrestlers = sqliteTable('wrestlers', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  slug: text('slug').notNull().unique(),
+  name: text('name').notNull(),
+  nameKana: text('name_kana').notNull(),
+  nickname: text('nickname'),
+  birthDate: text('birth_date'),
+  hometown: text('hometown'),
+  height: integer('height'),
+  weight: integer('weight'),
+  bloodType: text('blood_type'),
+  entranceTheme: text('entrance_theme'),
+  signatureMoves: text('signature_moves'),
+  debutDate: text('debut_date'),
+  debutVenue: text('debut_venue'),
+  debutOpponent: text('debut_opponent')
+});
 
-// export const wrestlerLinks = sqliteTable('wrestler_links', {});
+export const wrestlerLinks = sqliteTable('wrestler_links', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  wrestlerId: integer('wrestler_id')
+    .notNull()
+    .references(() => wrestlers.id),
+  kind: text('kind', {
+    enum: ['x', 'instagram', 'tiktok', 'youtube', 'other']
+  }).notNull(),
+  label: text('label'),
+  url: text('url').notNull()
+});
 
-// export const titleReigns = sqliteTable('title_reigns', {});
+export const titleReigns = sqliteTable(
+  'title_reigns',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    titleId: integer('title_id')
+      .notNull()
+      .references(() => titles.id),
+    number: integer('number').notNull(),
+    wonAt: text('won_at').notNull(),
+    lostAt: text('lost_at'),
+    endReason: text('end_reason', { enum: ['lost', 'vacated', 'stripped'] }),
+    defenses: integer('defenses').notNull().default(0)
+  },
+  (t) => [unique().on(t.titleId, t.number)]
+);
 
-// export const reignHolders = sqliteTable('reign_holders', {});
+export const reignHolders = sqliteTable(
+  'reign_holders',
+  {
+    reignId: integer('reign_id')
+      .notNull()
+      .references(() => titleReigns.id),
+    wrestlerId: integer('wrestler_id')
+      .notNull()
+      .references(() => wrestlers.id)
+  },
+  (t) => [primaryKey({ columns: [t.reignId, t.wrestlerId] })]
+);
