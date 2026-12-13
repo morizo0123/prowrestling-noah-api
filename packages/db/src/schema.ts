@@ -11,7 +11,7 @@ export const titles = sqliteTable('titles', {
   slug: text('slug').notNull().unique(),
   name: text('name').notNull(),
   type: text('type', { enum: ['singles', 'tag'] }).notNull(),
-  division: text('division', { enum: ['heavy', 'junior'] }).notNull(),
+  division: text('division', { enum: ['heavy', 'junior', 'open'] }).notNull(),
   establishedAt: text('established_at').notNull(),
   retiredAt: text('retired_at'),
   nameEn: text('name_en')

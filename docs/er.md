@@ -19,7 +19,7 @@ erDiagram
         string slug UK "ghc-heavy"
         string name "GHCヘビー級王座"
         string type "singles / tag"
-        string division "heavy / junior"
+        string division "heavy / junior / open"
         string established_at "創設日"
         string retired_at "現役はnull"
         string name_en "GHC Heavyweight Championship"
@@ -77,7 +77,7 @@ erDiagram
 | slug           | text    | ×    | UNIQUE | URLとAPIで使う。例: `ghc-heavy`  |
 | name           | text    | ×    |        | 例: GHCヘビー級王座              |
 | type           | text    | ×    |        | `singles` / `tag`                |
-| division       | text    | ×    |        | `heavy` / `junior`               |
+| division       | text    | ×    |        | `heavy` / `junior` / `open`(無差別) |
 | established_at | text    | ×    |        | 創設日。`YYYY-MM-DD`             |
 | retired_at     | text    | ○    |        | 封印・廃止日。現役はnull         |
 | name_en        | text    | ○    |        | 例: GHC Heavyweight Championship |

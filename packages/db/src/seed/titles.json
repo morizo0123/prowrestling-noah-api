@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "ghc-heavy",
+    "name": "GHCヘビー級王座",
+    "type": "singles",
+    "division": "heavy",
+    "establishedAt": "2001-04-15",
+    "retiredAt": null,
+    "nameEn": "GHC Heavyweight Championship"
+  },
+  {
+    "slug": "ghc-national",
+    "name": "GHCナショナル王座",
+    "type": "singles",
+    "division": "open",
+    "establishedAt": "2019-10-03",
+    "retiredAt": null,
+    "nameEn": "GHC National Championship"
+  },
+  {
+    "slug": "ghc-tag",
+    "name": "GHCタッグ王座",
+    "type": "tag",
+    "division": "heavy",
+    "establishedAt": "2001-10-19",
+    "retiredAt": null,
+    "nameEn": "GHC Tag Team Championship"
+  },
+  {
+    "slug": "ghc-200",
+    "name": "GHC200王座",
+    "type": "singles",
+    "division": "open",
+    "establishedAt": "2026-08-10",
+    "retiredAt": null,
+    "nameEn": "GHC 200 Championship"
+  },
+  {
+    "slug": "ghc-junior-heavy",
+    "name": "GHCジュニアヘビー級王座",
+    "type": "singles",
+    "division": "junior",
+    "establishedAt": "2001-06-24",
+    "retiredAt": null,
+    "nameEn": "GHC Junior Heavyweight Championship"
+  },
+  {
+    "slug": "ghc-junior-tag",
+    "name": "GHCジュニアヘビー級タッグ王座",
+    "type": "tag",
+    "division": "junior",
+    "establishedAt": "2003-07-16",
+    "retiredAt": null,
+    "nameEn": "GHC Junior Heavyweight Tag Team Championship"
+  }
+]
