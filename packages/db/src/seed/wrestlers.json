@@ -14,5 +14,37 @@
     "debutDate": "2006-05-27",
     "debutVenue": "草加市スポーツ健康都市記念体育館",
     "debutOpponent": "リキプロの宇和野貴史"
+  },
+  {
+    "slug": "shane-haste",
+    "name": "シェイン・ヘイスト",
+    "nameKana": "しぇいん へいすと",
+    "nickname": "Hearts on fire",
+    "birthDate": "1985-09-24",
+    "hometown": "オーストラリア・パース",
+    "height": 189,
+    "weight": 103,
+    "bloodType": null,
+    "entranceTheme": null,
+    "signatureMoves": "ボム・バレー・デス、ダイナミックボム",
+    "debutDate": "2003-02-22",
+    "debutVenue": null,
+    "debutOpponent": null
+  },
+  {
+    "slug": "yoshiki-inamura",
+    "name": "Yoshiki Inamura",
+    "nameKana": "いなむら よしき",
+    "nickname": "Mr. Smack Daddy",
+    "birthDate": "1992-11-18",
+    "hometown": "栃木県大田原市",
+    "height": 182,
+    "weight": 105,
+    "bloodType": "A",
+    "entranceTheme": "American Smack",
+    "signatureMoves": "DISCHARGE、無双、タックル、GEKITOTZ",
+    "debutDate": "2018-09-02",
+    "debutVenue": null,
+    "debutOpponent": "熊野準"
   }
 ]

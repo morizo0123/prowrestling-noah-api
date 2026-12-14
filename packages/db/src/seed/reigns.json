@@ -7,5 +7,23 @@
     "endReason": null,
     "defenses": 2,
     "holders": ["tetsuya-naito"]
+  },
+  {
+    "title": "ghc-heavy",
+    "number": 50,
+    "wonAt": "2026-05-02",
+    "lostAt": "2026-08-09",
+    "endReason": "lost",
+    "defenses": 3,
+    "holders": ["shane-haste"]
+  },
+  {
+    "title": "ghc-heavy",
+    "number": 49,
+    "wonAt": "2025-11-08",
+    "lostAt": "2026-05-02",
+    "endReason": "lost",
+    "defenses": 6,
+    "holders": ["yoshiki-inamura"]
   }
 ]

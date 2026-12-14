@@ -5,6 +5,7 @@ import {
   primaryKey,
   unique
 } from 'drizzle-orm/sqlite-core';
+import { relations } from 'drizzle-orm';
 
 export const titles = sqliteTable('titles', {
   id: integer('id').primaryKey({ autoIncrement: true }),
