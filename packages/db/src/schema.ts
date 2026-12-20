@@ -7,6 +7,7 @@ import {
 } from 'drizzle-orm/sqlite-core';
 import { relations } from 'drizzle-orm';
 
+// ===== テーブル =====
 export const titles = sqliteTable('titles', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   slug: text('slug').notNull().unique(),
@@ -76,3 +77,39 @@ export const reignHolders = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.reignId, t.wrestlerId] })]
 );
+
+// ===== リレーション定義 =====
+export const titlesRelations = relations(titles, ({ many }) => ({
+  reigns: many(titleReigns)
+}));
+
+export const titleReignsRelations = relations(titleReigns, ({ one, many }) => ({
+  title: one(titles, {
+    fields: [titleReigns.titleId],
+    references: [titles.id]
+  }),
+  holders: many(reignHolders)
+}));
+
+export const reignHoldersRelations = relations(reignHolders, ({ one }) => ({
+  reign: one(titleReigns, {
+    fields: [reignHolders.reignId],
+    references: [titleReigns.id]
+  }),
+  wrestler: one(wrestlers, {
+    fields: [reignHolders.wrestlerId],
+    references: [wrestlers.id]
+  })
+}));
+
+export const wrestlersRelations = relations(wrestlers, ({ many }) => ({
+  reigns: many(reignHolders),
+  links: many(wrestlerLinks)
+}));
+
+export const wrestlerLinksRelations = relations(wrestlerLinks, ({ one }) => ({
+  wrestler: one(wrestlers, {
+    fields: [wrestlerLinks.wrestlerId],
+    references: [wrestlers.id]
+  })
+}));
